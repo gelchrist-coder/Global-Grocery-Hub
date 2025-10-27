@@ -75,7 +75,7 @@ export default function PaymentForm({ initialData, shippingInfo, onSubmit, onBac
   };
 
   const validateForm = (): boolean => {
-    const newErrors: Partial<PaymentInfo> = {};
+    const newErrors: any = {};
 
     if (!formData.cardNumber.replace(/\s/g, '')) newErrors.cardNumber = 'Card number is required';
     else if (formData.cardNumber.replace(/\s/g, '').length < 13) newErrors.cardNumber = 'Card number is invalid';
@@ -89,17 +89,18 @@ export default function PaymentForm({ initialData, shippingInfo, onSubmit, onBac
     if (!formData.nameOnCard.trim()) newErrors.nameOnCard = 'Name on card is required';
 
     if (!useSameAddress) {
+      newErrors.billingAddress = {};
       if (!formData.billingAddress.address.trim()) {
-        newErrors.billingAddress = { ...newErrors.billingAddress, address: 'Address is required' };
+        newErrors.billingAddress.address = 'Address is required';
       }
-      if (!formData.billingAddress.city.trim()) {
-        newErrors.billingAddress = { ...newErrors.billingAddress, city: 'City is required' };
+      if (!formData.billingAddress.city?.trim()) {
+        newErrors.billingAddress.city = 'City is required';
       }
-      if (!formData.billingAddress.state.trim()) {
-        newErrors.billingAddress = { ...newErrors.billingAddress, state: 'State is required' };
+      if (!formData.billingAddress.state?.trim()) {
+        newErrors.billingAddress.state = 'State is required';
       }
-      if (!formData.billingAddress.zipCode.trim()) {
-        newErrors.billingAddress = { ...newErrors.billingAddress, zipCode: 'ZIP code is required' };
+      if (!formData.billingAddress.zipCode?.trim()) {
+        newErrors.billingAddress.zipCode = 'ZIP code is required';
       }
     }
 
