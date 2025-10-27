@@ -8,7 +8,6 @@ import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
 import { useComparison } from '@/context/ComparisonContext';
 import { formatCurrency } from '@/lib/utils';
-import Link from 'next/link';
 
 interface ProductCardProps {
   product: Product;
@@ -99,7 +98,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <Link href={`/product/${product.id}`} className="card-hover group block">
+    <div className="card-hover group block">
       {/* Product Image */}
       <div className="relative aspect-square overflow-hidden">
         <Image
@@ -228,6 +227,6 @@ export default function ProductCard({ product }: ProductCardProps) {
           </span>
         </div>
       </div>
-    </Link>
+    </div>
   );
 }

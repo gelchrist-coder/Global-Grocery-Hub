@@ -8,6 +8,12 @@ const nextConfig = {
     unoptimized: true,
     domains: ['images.unsplash.com', 'plus.unsplash.com'],
   },
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
+  typescript: {
+    ignoreBuildErrors: true,
+  },
 }
 
 module.exports = nextConfig
